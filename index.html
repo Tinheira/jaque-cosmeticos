@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Primário -->
+    <title>Jaque Cosméticos | Revendedora Natura, Eudora, O Boticário, L'Occitane e Quem Disse, Berenice?</title>
+    <meta name="description" content="Compre cosméticos 100% originais com a Jaque Cosméticos, revendedora oficial de Natura, Eudora, O Boticário, L'Occitane e Quem Disse, Berenice?. Entrega para todo o Brasil. Atendimento pelo WhatsApp.">
+    <meta name="keywords" content="cosméticos, revendedora, Natura, Eudora, O Boticário, L'Occitane, Quem Disse Berenice, maquiagem, perfume, skincare, hidratante, batom, comprar online, entrega brasil">
+    <meta name="author" content="Jaque Cosméticos">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#E91E8C">
+    <link rel="canonical" href="https://jaquecosmeticos.com.br/">
+
+    <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jaquecosmeticos.com.br/">
+    <meta property="og:title" content="Jaque Cosméticos | Cosméticos Originais com Entrega pra Você">
+    <meta property="og:description" content="Revendedora oficial de Natura, Eudora, O Boticário, L'Occitane e Quem Disse, Berenice?. Produtos 100% originais, entrega para todo o Brasil e atendimento pelo WhatsApp.">
+    <meta property="og:image" content="https://jaquecosmeticos.com.br/logos/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Jaque Cosméticos">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jaque Cosméticos | Cosméticos Originais">
+    <meta name="twitter:description" content="Revendedora oficial de Natura, Eudora, O Boticário, L'Occitane e Quem Disse, Berenice?. Entrega para todo o Brasil.">
+    <meta name="twitter:image" content="https://jaquecosmeticos.com.br/logos/og-image.jpg">
+
+    <!-- Dados Estruturados JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Jaque Cosméticos",
+      "description": "Revendedora oficial de Natura, Eudora, O Boticário, L'Occitane e Quem Disse, Berenice?. Cosméticos 100% originais com entrega para todo o Brasil.",
+      "url": "https://jaquecosmeticos.com.br",
+      "telephone": "+5500000000000",
+      "email": "contato@jaquecosmeticos.com.br",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "BR"
+      },
+      "sameAs": [
+        "https://instagram.com/jaquecosmeticos",
+        "https://wa.me/5500000000000"
+      ],
+      "priceRange": "R$30 - R$250",
+      "servesCuisine": null,
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "opens": "08:00",
+          "closes": "20:00"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Catálogo de Cosméticos",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Produtos Natura" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Produtos Eudora" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Produtos O Boticário" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Produtos L'Occitane" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Produtos Quem Disse, Berenice?" } }
+        ]
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <aside class="cart-sidebar" id="cartSidebar" aria-label="Carrinho de compras">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-bag"></i> Meu Carrinho</h2>
+            <button class="close-cart" id="closeCart" aria-label="Fechar carrinho"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Seu carrinho está vazio</p>
+                <span>Adicione produtos para começar</span>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none">
+            <div class="cart-total">
+                <span>Total:</span>
+                <strong id="cartTotal">R$ 0,00</strong>
+            </div>
+            <button class="btn-checkout"><i class="fas fa-lock"></i> Finalizar Compra</button>
+            <button class="btn-continue" id="continueShopping">Continuar Comprando</button>
+        </div>
+    </aside>
+
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="#" class="logo" aria-label="Jaque Cosméticos">
+                    <span class="logo-icon">✦</span>
+                    <div class="logo-text">
+                        <span class="logo-name">Jaque</span>
+                        <span class="logo-sub">Cosméticos</span>
+                    </div>
+                </a>
+                <nav class="nav" id="nav" aria-label="Navegação principal">
+                    <a href="#inicio" class="nav-link">Início</a>
+                    <a href="#marcas" class="nav-link">Marcas</a>
+                    <a href="#produtos" class="nav-link">Produtos</a>
+                    <a href="#contato" class="nav-link">Contato</a>
+                </nav>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="search" id="searchInput" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+                    </div>
+                    <button class="cart-btn" id="cartBtn" aria-label="Abrir carrinho">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count" id="cartCount" style="display:none">0</span>
+                    </button>
+                    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <!-- Animated aurora blobs -->
+            <div class="hero-bg" aria-hidden="true">
+                <div class="blob b1"></div>
+                <div class="blob b2"></div>
+                <div class="blob b3"></div>
+                <div class="blob b4"></div>
+            </div>
+            <div class="hero-particles" id="particles" aria-hidden="true"></div>
+
+            <div class="container hero-inner hero-centered">
+
+                <div class="hero-badge anim-up">
+                    <span class="badge-dot"></span>
+                    Revendedora Oficial
+                </div>
+
+                <h1 class="hero-title anim-up d1">
+                    Descubra a <span class="title-shine">beleza</span><br>que você merece
+                </h1>
+
+                <p class="hero-desc anim-up d2">
+                    Cosméticos 100% originais com atendimento personalizado.<br>
+                    De você para você, com carinho e qualidade.
+                </p>
+
+                <a href="#produtos" class="btn btn-primary btn-glow anim-up d3">
+                    Ver Catálogo <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <!-- Brand ticker — 6 conjuntos: primeira metade = segunda metade → loop perfeito -->
+            <div class="hero-ticker" aria-hidden="true">
+                <div class="ticker-track">
+                    <span class="ti ti-natura"><img src="logos/natura.png" alt="Natura" class="ti-brand-logo" onerror="this.style.display='none'"> Natura</span><span class="tdot">✦</span>
+                    <span class="ti ti-eudora"><img src="logos/eudora.png" alt="Eudora" class="ti-brand-logo" onerror="this.style.display='none'"> Eudora</span><span class="tdot">✦</span>
+                    <span class="ti ti-boticario"><img src="logos/oboticario.png" alt="O Boticário" class="ti-brand-logo" onerror="this.style.display='none'"> O Boticário</span><span class="tdot">✦</span>
+                    <span class="ti ti-loccitane"><img src="logos/loccitane.png" alt="L'Occitane" class="ti-brand-logo" onerror="this.style.display='none'"> L'Occitane</span><span class="tdot">✦</span>
+                    <span class="ti ti-berenice"><img src="logos/QuemDisseBerenice.png" alt="Quem Disse, Berenice?" class="ti-brand-logo" onerror="this.style.display='none'"> Quem Disse, Berenice?</span><span class="tdot">✦</span>
+                    <span class="ti ti-natura"><img src="logos/natura.png" alt="Natura" class="ti-brand-logo" onerror="this.style.display='none'"> Natura</span><span class="tdot">✦</span>
+                    <span class="ti ti-eudora"><img src="logos/eudora.png" alt="Eudora" class="ti-brand-logo" onerror="this.style.display='none'"> Eudora</span><span class="tdot">✦</span>
+                    <span class="ti ti-boticario"><img src="logos/oboticario.png" alt="O Boticário" class="ti-brand-logo" onerror="this.style.display='none'"> O Boticário</span><span class="tdot">✦</span>
+                    <span class="ti ti-loccitane"><img src="logos/loccitane.png" alt="L'Occitane" class="ti-brand-logo" onerror="this.style.display='none'"> L'Occitane</span><span class="tdot">✦</span>
+                    <span class="ti ti-berenice"><img src="logos/QuemDisseBerenice.png" alt="Quem Disse, Berenice?" class="ti-brand-logo" onerror="this.style.display='none'"> Quem Disse, Berenice?</span><span class="tdot">✦</span>
+                    <span class="ti ti-natura"><img src="logos/natura.png" alt="Natura" class="ti-brand-logo" onerror="this.style.display='none'"> Natura</span><span class="tdot">✦</span>
+                    <span class="ti ti-eudora"><img src="logos/eudora.png" alt="Eudora" class="ti-brand-logo" onerror="this.style.display='none'"> Eudora</span><span class="tdot">✦</span>
+                    <span class="ti ti-boticario"><img src="logos/oboticario.png" alt="O Boticário" class="ti-brand-logo" onerror="this.style.display='none'"> O Boticário</span><span class="tdot">✦</span>
+                    <span class="ti ti-loccitane"><img src="logos/loccitane.png" alt="L'Occitane" class="ti-brand-logo" onerror="this.style.display='none'"> L'Occitane</span><span class="tdot">✦</span>
+                    <span class="ti ti-berenice"><img src="logos/QuemDisseBerenice.png" alt="Quem Disse, Berenice?" class="ti-brand-logo" onerror="this.style.display='none'"> Quem Disse, Berenice?</span><span class="tdot">✦</span>
+                    <span class="ti ti-natura"><img src="logos/natura.png" alt="Natura" class="ti-brand-logo" onerror="this.style.display='none'"> Natura</span><span class="tdot">✦</span>
+                    <span class="ti ti-eudora"><img src="logos/eudora.png" alt="Eudora" class="ti-brand-logo" onerror="this.style.display='none'"> Eudora</span><span class="tdot">✦</span>
+                    <span class="ti ti-boticario"><img src="logos/oboticario.png" alt="O Boticário" class="ti-brand-logo" onerror="this.style.display='none'"> O Boticário</span><span class="tdot">✦</span>
+                    <span class="ti ti-loccitane"><img src="logos/loccitane.png" alt="L'Occitane" class="ti-brand-logo" onerror="this.style.display='none'"> L'Occitane</span><span class="tdot">✦</span>
+                    <span class="ti ti-berenice"><img src="logos/QuemDisseBerenice.png" alt="Quem Disse, Berenice?" class="ti-brand-logo" onerror="this.style.display='none'"> Quem Disse, Berenice?</span><span class="tdot">✦</span>
+                    <span class="ti ti-natura"><img src="logos/natura.png" alt="Natura" class="ti-brand-logo" onerror="this.style.display='none'"> Natura</span><span class="tdot">✦</span>
+                    <span class="ti ti-eudora"><img src="logos/eudora.png" alt="Eudora" class="ti-brand-logo" onerror="this.style.display='none'"> Eudora</span><span class="tdot">✦</span>
+                    <span class="ti ti-boticario"><img src="logos/oboticario.png" alt="O Boticário" class="ti-brand-logo" onerror="this.style.display='none'"> O Boticário</span><span class="tdot">✦</span>
+                    <span class="ti ti-loccitane"><img src="logos/loccitane.png" alt="L'Occitane" class="ti-brand-logo" onerror="this.style.display='none'"> L'Occitane</span><span class="tdot">✦</span>
+                    <span class="ti ti-berenice"><img src="logos/QuemDisseBerenice.png" alt="Quem Disse, Berenice?" class="ti-brand-logo" onerror="this.style.display='none'"> Quem Disse, Berenice?</span><span class="tdot">✦</span>
+                    <span class="ti ti-natura"><img src="logos/natura.png" alt="Natura" class="ti-brand-logo" onerror="this.style.display='none'"> Natura</span><span class="tdot">✦</span>
+                    <span class="ti ti-eudora"><img src="logos/eudora.png" alt="Eudora" class="ti-brand-logo" onerror="this.style.display='none'"> Eudora</span><span class="tdot">✦</span>
+                    <span class="ti ti-boticario"><img src="logos/oboticario.png" alt="O Boticário" class="ti-brand-logo" onerror="this.style.display='none'"> O Boticário</span><span class="tdot">✦</span>
+                    <span class="ti ti-loccitane"><img src="logos/loccitane.png" alt="L'Occitane" class="ti-brand-logo" onerror="this.style.display='none'"> L'Occitane</span><span class="tdot">✦</span>
+                    <span class="ti ti-berenice"><img src="logos/QuemDisseBerenice.png" alt="Quem Disse, Berenice?" class="ti-brand-logo" onerror="this.style.display='none'"> Quem Disse, Berenice?</span><span class="tdot">✦</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="brands-sec" id="marcas" aria-labelledby="brands-title">
+            <div class="container">
+                <div class="sec-header reveal">
+                    <span class="sec-tag">Parceiras</span>
+                    <h2 id="brands-title" class="sec-title">Marcas que amamos</h2>
+                    <p class="sec-desc">Revendedora autorizada das principais marcas de cosméticos do Brasil</p>
+                </div>
+                <div class="brands-grid">
+                    <article class="brand-card reveal" data-brand="natura">
+                        <div class="brand-glow glow-natura"></div>
+                        <div class="brand-icon bi-natura">
+                            <img src="logos/natura.png" alt="Logo Natura" class="brand-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <i class="fas fa-seedling brand-logo-fallback"></i>
+                        </div>
+                        <h3>Natura</h3>
+                        <p>Beleza que faz sentido. Produtos sustentáveis com ingredientes da biodiversidade brasileira.</p>
+                        <button type="button" class="brand-btn" onclick="filterBrand('natura')">Ver produtos <i class="fas fa-arrow-right"></i></button>
+                    </article>
+                    <article class="brand-card reveal" data-brand="eudora">
+                        <div class="brand-glow glow-eudora"></div>
+                        <div class="brand-icon bi-eudora">
+                            <img src="logos/eudora.png" alt="Logo Eudora" class="brand-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <i class="fas fa-gem brand-logo-fallback"></i>
+                        </div>
+                        <h3>Eudora</h3>
+                        <p>Glamour e sofisticação para a mulher moderna. Maquiagem, perfumaria e skincare premium.</p>
+                        <button type="button" class="brand-btn" onclick="filterBrand('eudora')">Ver produtos <i class="fas fa-arrow-right"></i></button>
+                    </article>
+                    <article class="brand-card reveal" data-brand="boticario">
+                        <div class="brand-glow glow-boticario"></div>
+                        <div class="brand-icon bi-boticario">
+                            <img src="logos/oboticario.png" alt="Logo O Boticário" class="brand-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <i class="fas fa-flask brand-logo-fallback"></i>
+                        </div>
+                        <h3>O Boticário</h3>
+                        <p>Marca mais amada do Brasil. Perfumes, cosméticos e cuidados para toda a família.</p>
+                        <button type="button" class="brand-btn" onclick="filterBrand('boticario')">Ver produtos <i class="fas fa-arrow-right"></i></button>
+                    </article>
+                    <article class="brand-card reveal" data-brand="loccitane">
+                        <div class="brand-glow glow-loccitane"></div>
+                        <div class="brand-icon bi-loccitane">
+                            <img src="logos/loccitane.png" alt="Logo L'Occitane" class="brand-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <i class="fas fa-spa brand-logo-fallback"></i>
+                        </div>
+                        <h3>L'Occitane</h3>
+                        <p>Luxo provençal com ativos naturais. Skincare e corpo de altíssima qualidade.</p>
+                        <button type="button" class="brand-btn" onclick="filterBrand('loccitane')">Ver produtos <i class="fas fa-arrow-right"></i></button>
+                    </article>
+                    <article class="brand-card reveal" data-brand="berenice">
+                        <div class="brand-glow glow-berenice"></div>
+                        <div class="brand-icon bi-berenice">
+                            <img src="logos/QuemDisseBerenice.png" alt="Logo Quem Disse Berenice" class="brand-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <i class="fas fa-palette brand-logo-fallback"></i>
+                        </div>
+                        <h3>Quem Disse, Berenice?</h3>
+                        <p>Maquiagem divertida e acessível para quem ama se expressar com cores e atitude.</p>
+                        <button type="button" class="brand-btn" onclick="filterBrand('berenice')">Ver produtos <i class="fas fa-arrow-right"></i></button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-sec" id="produtos" aria-labelledby="products-title">
+            <div class="container">
+                <div class="sec-header reveal">
+                    <span class="sec-tag">Catálogo</span>
+                    <h2 id="products-title" class="sec-title">Produtos em Destaque</h2>
+                    <p class="sec-desc">Selecione sua marca favorita e encontre o produto ideal</p>
+                </div>
+                <div class="filter-bar" role="tablist" aria-label="Filtrar por marca">
+                    <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+                    <button type="button" class="filter-btn" data-filter="natura" role="tab" aria-selected="false"><img src="logos/natura.png" alt="Natura" class="filter-brand-logo" onerror="this.style.display='none'"> Natura</button>
+                    <button type="button" class="filter-btn" data-filter="eudora" role="tab" aria-selected="false"><img src="logos/eudora.png" alt="Eudora" class="filter-brand-logo" onerror="this.style.display='none'"> Eudora</button>
+                    <button type="button" class="filter-btn" data-filter="boticario" role="tab" aria-selected="false"><img src="logos/oboticario.png" alt="Boticário" class="filter-brand-logo" onerror="this.style.display='none'"> Boticário</button>
+                    <button type="button" class="filter-btn" data-filter="loccitane" role="tab" aria-selected="false"><img src="logos/loccitane.png" alt="L'Occitane" class="filter-brand-logo" onerror="this.style.display='none'"> L'Occitane</button>
+                    <button type="button" class="filter-btn" data-filter="berenice" role="tab" aria-selected="false"><img src="logos/QuemDisseBerenice.png" alt="Berenice?" class="filter-brand-logo" onerror="this.style.display='none'"> Berenice?</button>
+                </div>
+                <div class="products-grid" id="productsGrid" role="list"></div>
+                <div class="no-results hidden" id="noResults">
+                    <i class="fas fa-search"></i>
+                    <p>Nenhum produto encontrado</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="contact-sec" id="contato" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="sec-header reveal">
+                    <span class="sec-tag">Fale Conosco</span>
+                    <h2 id="contact-title" class="sec-title">Atendimento Personalizado</h2>
+                    <p class="sec-desc">Tire suas dúvidas ou faça seu pedido diretamente pelo WhatsApp</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <span>Atendimento rápido e fácil</span>
+                                <a href="https://wa.me/5500000000000" class="contact-link" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+                            <div>
+                                <strong>Instagram</strong>
+                                <span>Veja nossas novidades</span>
+                                <span class="contact-link">@jaquecosmeticos</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-truck"></i></div>
+                            <div>
+                                <strong>Entrega</strong>
+                                <span>Para todo o Brasil</span>
+                                <span class="contact-link">Frete grátis acima de R$150</span>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="contact-form reveal" aria-label="Formulário de contato" novalidate>
+                        <div class="form-group">
+                            <label for="fname">Nome</label>
+                            <input type="text" id="fname" placeholder="Seu nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fphone">WhatsApp</label>
+                            <input type="tel" id="fphone" placeholder="(00) 00000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fmsg">Mensagem</label>
+                            <textarea id="fmsg" rows="4" placeholder="Qual produto você tem interesse?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fab fa-whatsapp"></i> Enviar via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo logo-light">
+                        <span class="logo-icon">✦</span>
+                        <div class="logo-text">
+                            <span class="logo-name">Jaque</span>
+                            <span class="logo-sub">Cosméticos</span>
+                        </div>
+                    </a>
+                    <p>Revendedora oficial de Natura, Eudora, O Boticário e L'Occitane. Beleza de qualidade com atendimento personalizado.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <nav class="footer-col" aria-label="Links rápidos">
+                    <h4>Links Rápidos</h4>
+                    <a href="#inicio">Início</a>
+                    <a href="#marcas">Marcas</a>
+                    <a href="#produtos">Produtos</a>
+                    <a href="#contato">Contato</a>
+                </nav>
+                <div class="footer-col">
+                    <h4>Nossas Marcas</h4>
+                    <a href="#produtos" onclick="filterBrand('natura')"><img src="logos/natura.png" alt="Natura" class="footer-brand-logo" onerror="this.style.display='none'"> Natura</a>
+                    <a href="#produtos" onclick="filterBrand('eudora')"><img src="logos/eudora.png" alt="Eudora" class="footer-brand-logo" onerror="this.style.display='none'"> Eudora</a>
+                    <a href="#produtos" onclick="filterBrand('boticario')"><img src="logos/oboticario.png" alt="O Boticário" class="footer-brand-logo" onerror="this.style.display='none'"> O Boticário</a>
+                    <a href="#produtos" onclick="filterBrand('loccitane')"><img src="logos/loccitane.png" alt="L'Occitane" class="footer-brand-logo" onerror="this.style.display='none'"> L'Occitane</a>
+                    <a href="#produtos" onclick="filterBrand('berenice')"><img src="logos/QuemDisseBerenice.png" alt="Quem Disse, Berenice?" class="footer-brand-logo" onerror="this.style.display='none'"> Quem Disse, Berenice?</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp disponível</p>
+                    <p><i class="fas fa-clock"></i> Seg–Sex: 8h–20h</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Entrega em todo o Brasil</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Jaque Cosméticos. Todos os direitos reservados.</p>
+                <p>Feito com ❤️ para você</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5500000000000" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
